@@ -6,20 +6,15 @@ Oxford-IIIT Pet의 흑백 사진을 사용해 고양이와 강아지를 분류�
 
 1. [Colab에서 노트북 열기](https://colab.research.google.com/github/s7253/machine-learning-practice-final/blob/main/ml_final.ipynb)를 클릭한다.
 2. 런타임 유형에서 GPU를 선택한다.
-3. 맨 위에 코드 셀을 추가하고 다음 명령을 한 번 실행한다.
-
-```python
-!git clone https://github.com/s7253/machine-learning-practice-final.git /content/machine-learning-practice-final
-```
-
-4. 노트북을 위에서부터 실행한다. 처음 실행할 때 모델을 학습하며 생성 모델 학습에는 시간이 걸린다. 마지막 셀에서 동일한 시험 사진 180장에 대한 결과를 확인한다. 기존 실험 출력은 노트북에서 바로 확인할 수 있다.
+3. **런타임 → 모두 실행**을 누른다. 첫 셀이 새 작업 폴더를 만든 뒤 제출 데이터와 고정 분할을 GitHub에서 내려받는다.
+4. 첫 실행은 모델을 처음부터 학습하므로 시간이 걸린다. 마지막 셀에서 같은 시험 사진 180장에 대한 성능표와 혼동행렬을 확인한다. 중간에 학습을 재개할 때는 같은 런타임에서 중단된 셀부터 실행한다.
 
 ## 파일 구성
 
 - `ml_final.ipynb` — 데이터 로드, 모델 학습, 최종 성능 비교
 - `data/oxford_pet_gray.npz` — 흑백 96×96 이미지 1,200장과 라벨, 원본 ID
 - `data/split_indices.npz` — 학습 840장, 검증 180장, 시험 180장에 대한 인덱스
-- `outputs/` — 실행 중 체크포인트와 결과가 저장되는 Colab 폴더
+- `outputs/` — 실행 중 체크포인트와 결과가 저장되는 이번 실행의 임시 폴더
 
 원본 데이터 출처는 [Oxford-IIIT Pet Dataset](https://www.robots.ox.ac.uk/~vgg/data/pets/)이다. 실험용 데이터 파일 합계는 약 7.40 MB다.
 
