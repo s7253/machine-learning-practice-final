@@ -13,8 +13,6 @@ Oxford-IIIT Pet의 흑백 사진을 사용해 고양이와 강아지를 분류�
 
 Flow 모델은 6×6 특징맵을 12×12로 확대할 때 양선형 보간(`F.interpolate`, `mode="bilinear"`)을 사용한다. [PyTorch 공식 문서](https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.interpolate.html)에 따르면 이 연산은 CUDA 환경에서 역전파할 때 기울기 계산 결과가 실행마다 미세하게 달라질 수 있다. 이 차이가 반복 학습 과정에서 누적되면 같은 데이터 분할과 난수 시드를 사용해도 생성 이미지와 최종 분류 정확도에 차이가 생길 수 있다.
 
-[노트북](ml_final.ipynb) 마지막 셀에 저장된 발표 당시 시험 정확도는 **72.78%**(180장 중 131장)였고, Colab에서 한 차례 재학습했을 때는 **74.44%**(134장)였다. 양선형 보간의 영향은 두 실행을 비교하는 것만으로는 확인하기 어렵다.
-
 ## 파일 구성
 
 - `ml_final.ipynb` — 데이터 로드, 모델 학습, 최종 성능 비교
